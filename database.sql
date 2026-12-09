@@ -1,0 +1,7 @@
+CREATE DATABASE IF NOT EXISTS medline CHARACTER SET utf8mb4; USE medline;
+CREATE TABLE users(id INT AUTO_INCREMENT PRIMARY KEY,name VARCHAR(100),email VARCHAR(150) UNIQUE,password VARCHAR(255),role ENUM('patient','doctor','admin') DEFAULT 'patient',benefit ENUM('none','student','pensioner') DEFAULT 'none');
+CREATE TABLE doctors(id INT AUTO_INCREMENT PRIMARY KEY,user_id INT UNIQUE, name VARCHAR(100),specialty VARCHAR(100),phone VARCHAR(40),email VARCHAR(150),active BOOLEAN DEFAULT 1,FOREIGN KEY(user_id) REFERENCES users(id));
+CREATE TABLE services(id INT AUTO_INCREMENT PRIMARY KEY,name VARCHAR(100),price DECIMAL(10,2),discount INT DEFAULT 0,active BOOLEAN DEFAULT 1);
+CREATE TABLE appointments(id INT AUTO_INCREMENT PRIMARY KEY,patient_id INT,doctor_id INT,service_id INT,visit DATETIME,status ENUM('booked','confirmed','completed','cancelled') DEFAULT 'booked',active_visit DATETIME GENERATED ALWAYS AS (CASE WHEN status <> 'cancelled' THEN visit ELSE NULL END) STORED,UNIQUE(doctor_id,active_visit),FOREIGN KEY(patient_id) REFERENCES users(id),FOREIGN KEY(doctor_id) REFERENCES doctors(id),FOREIGN KEY(service_id) REFERENCES services(id));
+CREATE TABLE payments(id INT AUTO_INCREMENT PRIMARY KEY,appointment_id INT UNIQUE,amount DECIMAL(10,2),status ENUM('paid','refunded') DEFAULT 'paid',created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,FOREIGN KEY(appointment_id) REFERENCES appointments(id));
+INSERT INTO services(name,price,discount) VALUES ('Консультация / Кеңес',8000,10),('УЗИ / УДЗ',12000,15),('Анализы / Талдаулар',5000,0);
