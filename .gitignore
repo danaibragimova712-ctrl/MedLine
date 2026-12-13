@@ -1,0 +1,21 @@
+# Database configuration
+config.php
+.env
+.env.local
+
+# Installation script
+setup.php
+
+# Backup files
+*.bak
+*.zip
+*.log
+*.sql.bak
+
+# IDE settings
+.vscode/
+.idea/
+
+# System files
+Thumbs.db
+.DS_Store
